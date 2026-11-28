@@ -1,0 +1,64 @@
+{
+  "theme": "purple",
+  "target_body_slides": 4,
+  "cover": {
+    "chapter": "CHAPTER 6",
+    "title": "싱글 에이전트 구현",
+    "toc": ["6.1 도구를 호출하는 에이전트 이해하기", "6.2 웹 검색 에이전트 만들기", "6.3 실행 결과"],
+    "date": "26. 09. 22. Tue.",
+    "name": "홍 길 동",
+    "lab": "OO Lab"
+  },
+  "slides": [
+    {
+      "layout": "content",
+      "archetype": "R1",
+      "section": "1. 도구 호출 에이전트",
+      "blocks": [
+        {
+          "subheading": "도구 바인딩",
+          "paragraphs": [
+            {"text": "바인딩*은 도구의 이름, 설명, 입력 형식을 모델 호출에 연결해 모델이 [[도구 호출 요청]]을 생성하게 하는 단계"},
+            {"text": "도구가 필요 없는 query에는 tool_calls가 빈 목록이고 content로 응답"},
+            {"text": "실행 단계", "level": 2, "start_at": 1},
+            {"text": "결과 반환", "level": 2}
+          ]
+        }
+      ],
+      "footnotes": ["*바인딩(Binding): 도구 정보를 모델 호출에 연결하는 단계"],
+      "ref": "※ Ref. LangChain, Tool calling, Documentation, 2025."
+    },
+    {
+      "layout": "content",
+      "archetype": "R2",
+      "section": "2. 웹 검색 에이전트 만들기",
+      "blocks": [
+        {
+          "subheading": "검색 도구 정의",
+          "paragraphs": [
+            "검색 도구는 query 문자열을 받아 상위 5개 결과의 제목과 요약을 반환",
+            "도구 설명 문장이 모델의 도구 선택 근거"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "content",
+      "archetype": "R5",
+      "section": "2. 웹 검색 에이전트 만들기",
+      "blocks": [
+        {"subheading": "한계", "paragraphs": ["검색 결과가 길면 컨텍스트 토큰이 3배 이상 증가"], "reserve_h": 90},
+        {"subheading": "대응", "paragraphs": ["요약 노드를 추가해 결과를 문서당 200자로 압축"]}
+      ]
+    },
+    {
+      "layout": "contest",
+      "logo_text": "",
+      "menu": ["1. 개요", "2. 시스템", "3. 데이터", "4. 모델", "5. 성능"],
+      "current": 5,
+      "title": "종합 성능",
+      "blocks": [{"paragraphs": ["mAP50 0.581 → 0.626 (+0.045)"]}],
+      "ref": "※ Ref. Wang, J., et al., A Normalized Gaussian Wasserstein Distance for Tiny Object Detection, arXiv, 2021."
+    }
+  ]
+}

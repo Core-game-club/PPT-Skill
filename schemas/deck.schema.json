@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deck.json for scripts/build_frame.py",
+  "type": "object",
+  "required": ["theme", "cover", "slides"],
+  "properties": {
+    "theme": {"enum": ["purple", "brown", "crimson", "tan", "navy", "autumn"]},
+    "target_body_slides": {"type": "integer", "minimum": 1, "description": "N; build_frame warns when slides[] length differs"},
+    "cover": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "chapter": {"type": "string", "description": "CHAPTER n"},
+        "title": {"type": "string", "description": "1 ~ 2 lines"},
+        "toc": {"type": "array", "items": {"type": "string"}, "maxItems": 7, "description": "5 or fewer by default"},
+        "allow_toc_over_5": {"type": "boolean"},
+        "date": {"type": "string", "description": "YY. MM. DD. 요일"},
+        "name": {"type": "string"},
+        "lab": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "toc_slide": {
+      "description": "Only when the user asks for a table-of-contents slide. Rows: [절 번호, 절 이름, 주요 내용, 쪽 범위]",
+      "type": "array",
+      "items": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 4}
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "layout": {"enum": ["content", "contest"], "default": "content"},
+          "archetype": {"enum": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"], "default": "R1"},
+          "section": {"type": "string", "description": "content layout: n. 개념 이름"},
+          "title": {"type": "string", "description": "contest layout title"},
+          "menu": {"type": "array", "items": {"type": "string"}, "maxItems": 7},
+          "current": {"type": "integer", "minimum": 1},
+          "logo_text": {"type": "string"},
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subheading": {"type": "string", "description": "without the ❖ symbol"},
+                "paragraphs": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {"type": "string"},
+                      {
+                        "type": "object",
+                        "required": ["text"],
+                        "properties": {
+                          "text": {"type": "string", "description": "[[span]] marks accent emphasis"},
+                          "level": {"enum": [1, 2, 3], "default": 1},
+                          "start_at": {"type": "integer", "minimum": 1}
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "reserve_h": {"type": "number", "description": "height (pt) reserved under this block for a visual block"},
+                "width": {"type": "number", "description": "body box width; R4 clamps to 494 ~ 645"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "footnotes": {"type": "array", "items": {"type": "string"}},
+          "ref": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
